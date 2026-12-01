@@ -1,0 +1,55 @@
+{"test_case_id":"TC000","status":"PASS","console_errors":[],"failed_requests":["FAILED GET http://127.0.0.1:5500/canvaskit/chromium/canvaskit.wasm (net::ERR_ABORTED)","FAILED GET http://127.0.0.1:5500/main.dart.js (net::ERR_ABORTED)"]}
+{"test_case_id":"TC001","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC002","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC003","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC004","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC005","status":"PASS","console_errors":["Failed to load resource: the server responded with a status of 401 (Unauthorized)"],"failed_requests":["HTTP 401 POST http://127.0.0.1:8001/api/login"]}
+{"test_case_id":"TC006","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC007","status":"PASS","console_errors":["Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"],"failed_requests":["HTTP 422 POST http://127.0.0.1:8001/api/register"]}
+{"test_case_id":"TC008","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC009","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC010","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC011","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC012","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC013","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC014","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC015","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC016","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC017","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC018","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC019","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC020","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC021","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC022","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC023","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC024","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC025","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC026","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC027","status":"PASS","console_errors":["Failed to load resource: the server responded with a status of 409 (Conflict)"],"failed_requests":["HTTP 409 DELETE http://127.0.0.1:8001/api/books/3"]}
+{"test_case_id":"TC028","status":"PASS","console_errors":["Failed to load resource: the server responded with a status of 422 (Unprocessable Content)","Failed to load resource: the server responded with a status of 409 (Conflict)"],"failed_requests":["HTTP 422 POST http://127.0.0.1:8001/api/categories","HTTP 409 DELETE http://127.0.0.1:8001/api/categories/1"]}
+{"test_case_id":"TC029","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC030","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC031","status":"PASS","console_errors":["Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"],"failed_requests":["HTTP 422 POST http://127.0.0.1:8001/api/loans"]}
+{"test_case_id":"TC032","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC033","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC034","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC035","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC036","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC037","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC038","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC039","status":"FAIL","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC040","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC041","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC042","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC043","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC044","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC045","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC046","status":"PASS","console_errors":["Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"],"failed_requests":["HTTP 422 PUT http://127.0.0.1:8001/api/profile"]}
+{"test_case_id":"TC047","status":"PASS","console_errors":["Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"],"failed_requests":["HTTP 422 PUT http://127.0.0.1:8001/api/profile/password"]}
+{"test_case_id":"TC048","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC049","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC050","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC051","status":"PASS","console_errors":[],"failed_requests":[]}
+{"test_case_id":"TC052","status":"PASS","console_errors":["Failed to load resource: net::ERR_CONNECTION_REFUSED"],"failed_requests":["FAILED POST http://127.0.0.1:8001/api/login (net::ERR_CONNECTION_REFUSED)"]}
+{"test_case_id":"TC053","status":"FAIL","console_errors":["Failed to load resource: the server responded with a status of 401 (Unauthorized)","Failed to load resource: the server responded with a status of 401 (Unauthorized)","Failed to load resource: the server responded with a status of 401 (Unauthorized)","Failed to load resource: the server responded with a status of 401 (Unauthorized)"],"failed_requests":["HTTP 401 GET http://127.0.0.1:8001/api/notifications/unread-count","HTTP 401 GET http://127.0.0.1:8001/api/categories","HTTP 401 GET http://127.0.0.1:8001/api/books?page=1&per_page=15&sort=latest","HTTP 401 GET http://127.0.0.1:8001/api/loans?page=1"]}
+{"test_case_id":"TC054","status":"FAIL","console_errors":[],"failed_requests":[]}

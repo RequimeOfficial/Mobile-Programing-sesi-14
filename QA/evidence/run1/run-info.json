@@ -1,0 +1,7 @@
+{
+  "started_at": "2026-12-01T11:59:33.224Z",
+  "base_url": "http://127.0.0.1:5500",
+  "environment": "local",
+  "browser": "Chromium (lokal)",
+  "node": "v22.15.0"
+}

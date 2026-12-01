@@ -1,0 +1,152 @@
+{
+  "project": "BookRent Frontend (Flutter) — Sesi 14",
+  "environment": "Build web rilis di Chromium (Playwright) 412x915, API http://127.0.0.1:8001/api, database bookrent_qa",
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "type": "Confirmed Bug",
+      "title": "Isian denda kerusakan di halaman Catat Pengembalian tergabung dengan judul buku",
+      "module": "M06 Transaksi Admin",
+      "feature": "F08 Pengembalian & denda",
+      "page": "Catat Pengembalian",
+      "role": "Admin",
+      "severity": "Medium",
+      "priority": "P2",
+      "test_cases": [
+        "TC039"
+      ],
+      "steps": [
+        "Login sebagai admin, buka tab Transaksi, filter Dipinjam.",
+        "Buka transaksi berisi 2 buku, ketuk Catat Pengembalian.",
+        "Pilih kondisi Rusak pada buku kedua, lalu cari isian \"Denda kerusakan/kehilangan\" melalui label aksesibilitasnya."
+      ],
+      "expected": "Isian denda memiliki label sendiri (\"Denda kerusakan/kehilangan (Rp)\") dan dapat difokuskan tanpa menutupi tombol kondisi.",
+      "actual": "Label aksesibilitas isian menjadi \"Clean Code ↵ Clean Code ↵ Denda kerusakan/kehilangan (Rp)\" dan area sentuhnya meliputi seluruh kartu (388×200 px) sehingga menimpa tombol Baik/Rusak/Hilang. Pembaca layar membacakan judul buku dua kali, dan isian tidak dapat difokuskan lewat label (klik tertahan hingga timeout 60 detik).",
+      "technical": "Card → Column tidak memiliki node semantics sendiri. Konfigurasi semantics TextFormField dan teks judul (termasuk teks pada sampul buku) bergabung ke node yang sama, sehingga label dan ukuran node isian ikut membesar.",
+      "fix": "lib/pages/loans/return_page.dart: baris judul buku dan TextFormField masing-masing dibungkus Semantics(container: true). lib/widgets/common.dart: sampul buku dikecualikan dari semantics (ExcludeSemantics).",
+      "retest": "Run 2: seluruh langkah UI TC039 berhasil (isian denda terbaca \"Denda kerusakan/kehilangan (Rp)\", total Rp21.000, status lunas). Retest pertama gagal pada asersi skrip uji (lihat TS-001); setelah asersi diperbaiki TC039 PASS.",
+      "status": "Verified",
+      "evidence": [
+        {
+          "file": "TC039_ADMIN_DENDA_STEP01_FAIL.png",
+          "label": "Run 1 — FAIL (isian tidak dapat difokuskan)"
+        },
+        {
+          "file": "TC039_ADMIN_DENDA_STEP01_PASS.png",
+          "label": "Run 2 — PASS (denda Rp21.000)"
+        }
+      ]
+    },
+    {
+      "id": "BUG-002",
+      "type": "Confirmed Bug",
+      "title": "Pesan \"Sesi berakhir\" tidak muncul ketika token dicabut",
+      "module": "M09 Tampilan & Penanganan Error",
+      "feature": "F01 Sesi login",
+      "page": "Semua halaman setelah login → Login",
+      "role": "Anggota / Admin",
+      "severity": "Medium",
+      "priority": "P2",
+      "test_cases": [
+        "TC053"
+      ],
+      "steps": [
+        "Login sebagai anggota.",
+        "Cabut token di server (POST /api/logout dengan token yang sama, misalnya logout dari perangkat lain).",
+        "Lakukan aksi yang memanggil API (buka Notifikasi)."
+      ],
+      "expected": "Aplikasi kembali ke halaman login dan menampilkan pesan \"Sesi berakhir. Silakan login kembali.\"",
+      "actual": "Aplikasi kembali ke halaman login tanpa pesan apa pun, sehingga pengguna tidak tahu mengapa dikeluarkan. Terjadi terutama ketika token dicabut saat beranda masih memuat data (beberapa request menerima 401 bersamaan).",
+      "technical": "SessionNotifier._clear menampilkan SnackBar lewat ScaffoldMessenger. Pergantian halaman beranda → login oleh Riverpod terjadi sesudah SnackBar dijadwalkan, sehingga SnackBar menempel pada Scaffold beranda yang kemudian dibuang. Log sementara (print) memastikan showSnackBar terpanggil dengan context yang valid, tetapi pesannya tidak pernah tampil.",
+      "fix": "Iterasi 1: SnackBar ditunda dengan addPostFrameCallback. Retest menunjukkan perbaikan ini hanya berhasil bila 401 datang dari halaman turunan, sedangkan TC053 tetap FAIL. Iterasi 2 (final): state baru sessionExpiredProvider di lib/data/providers.dart diisi saat sesi dicabut, lalu halaman Login (lib/pages/auth/login_page.dart) menampilkan banner \"Sesi berakhir. Silakan login kembali.\" yang hilang setelah login berhasil. Ditambah widget test \"Banner sesi berakhir tampil di halaman login\".",
+      "retest": "Run 2 (setelah iterasi 2): TC053 PASS. Banner tampil di halaman login; widget test baru lulus.",
+      "status": "Verified",
+      "evidence": [
+        {
+          "file": "TC053_USER_SESI_STEP01_FAIL.png",
+          "label": "Run 1 — FAIL (tanpa pesan)"
+        },
+        {
+          "file": "TC053_USER_SESI_STEP01_PASS.png",
+          "label": "Run 2 — PASS (pesan sesi berakhir)"
+        }
+      ]
+    },
+    {
+      "id": "BUG-003",
+      "type": "Confirmed Bug",
+      "title": "Judul buku dibacakan dua kali oleh pembaca layar pada kartu buku",
+      "module": "M09 Tampilan & Penanganan Error",
+      "feature": "NFR Aksesibilitas",
+      "page": "Katalog, Beranda, Detail Buku, Daftar Pinjam, Detail Peminjaman",
+      "role": "Anggota / Admin",
+      "severity": "Low",
+      "priority": "P3",
+      "test_cases": [
+        "TC054"
+      ],
+      "steps": [
+        "Login sebagai anggota dan buka tab Katalog.",
+        "Periksa label aksesibilitas kartu \"Laskar Pelangi\" (pembaca layar / pohon semantics)."
+      ],
+      "expected": "Label kartu: \"Laskar Pelangi Andrea Hirata Stok: 5 Novel\" (judul satu kali).",
+      "actual": "Label kartu: \"Laskar Pelangi Laskar Pelangi Andrea Hirata Stok: 5 Novel\". Judul tertulis juga di sampul pengganti sehingga dibacakan ganda. Temuan ini sudah terlihat pada tahap Application Discovery.",
+      "technical": "Widget BookCover (sampul warna berisi judul) ikut menyumbang teks ke node semantics kartu.",
+      "fix": "lib/widgets/common.dart: BookCover dibungkus ExcludeSemantics karena sampul bersifat dekoratif.",
+      "retest": "Run 2: TC054 PASS, judul hanya muncul satu kali pada label kartu.",
+      "status": "Verified",
+      "evidence": [
+        {
+          "file": "TC054_USER_AKSESIBILITAS_STEP01_FAIL.png",
+          "label": "Run 1 — FAIL (label ganda)"
+        },
+        {
+          "file": "TC054_USER_AKSESIBILITAS_STEP01_PASS.png",
+          "label": "Run 2 — PASS"
+        }
+      ]
+    },
+    {
+      "id": "BUG-004",
+      "type": "Confirmed Bug",
+      "title": "Baris \"Belum punya akun? Daftar sebagai anggota\" meluap pada layar sempit / huruf besar",
+      "module": "M01 Autentikasi",
+      "feature": "F01 Login",
+      "page": "Login",
+      "role": "Publik",
+      "severity": "Low",
+      "priority": "P3",
+      "test_cases": [
+        "White-box no. 12–13"
+      ],
+      "steps": [
+        "Jalankan flutter test (widget test merender LoginPage pada permukaan uji 800×600 dengan font uji yang lebih lebar).",
+        "Atau buka halaman Login pada layar sempit dengan pengaturan ukuran huruf perangkat diperbesar."
+      ],
+      "expected": "Teks dan tombol \"Daftar sebagai anggota\" tetap berada di dalam kartu login (turun ke baris baru bila tidak muat).",
+      "actual": "Flutter melaporkan \"A RenderFlex overflowed by 180 pixels on the right\" pada Row di login_page.dart baris 107. Tombol Daftar terpotong dan muncul garis peringatan overflow.",
+      "technical": "Teks dan TextButton diletakkan di Row tanpa batas lebar, sehingga tidak dapat pindah baris ketika lebar kartu tidak cukup.",
+      "fix": "lib/pages/auth/login_page.dart: Row diganti Wrap (alignment center) agar tombol turun ke baris berikutnya bila perlu.",
+      "retest": "Run 2 white-box: 13/13 test lulus tanpa error overflow. Black-box M01 (login, registrasi) tetap PASS.",
+      "status": "Verified"
+    },
+    {
+      "id": "TS-001",
+      "type": "Test Script Correction",
+      "title": "Asersi database TC039 membandingkan kolom desimal total_fine sebagai \"21000\" padahal MySQL mengembalikan \"21000.00\"",
+      "fix": "Query verifikasi memakai cast(total_fine as unsigned). Bukan bug aplikasi; nilai denda di aplikasi dan database sudah benar."
+    },
+    {
+      "id": "ENV-001",
+      "type": "Environment Finding",
+      "title": "Build web bawaan memuat CanvasKit dari CDN gstatic.com; saat koneksi internet terputus aplikasi tidak dapat dimuat",
+      "fix": "Build pengujian memakai flutter build web --no-web-resources-cdn sehingga semua aset disajikan server lokal."
+    },
+    {
+      "id": "ENH-001",
+      "type": "Enhancement Suggestion",
+      "title": "Chip kategori yang berada di luar layar baru muncul setelah deretan chip digulir ke samping",
+      "fix": "Disarankan menambah petunjuk gulir atau pilihan kategori berbentuk dropdown pada layar sempit (belum diubah)."
+    }
+  ]
+}

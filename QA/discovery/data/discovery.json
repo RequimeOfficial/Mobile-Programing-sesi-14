@@ -1,0 +1,637 @@
+{
+  "generated_at": "2026-12-01T13:10:46.827Z",
+  "base_url": "http://127.0.0.1:5500",
+  "viewport": {
+    "width": 412,
+    "height": 915
+  },
+  "pages": [
+    {
+      "page_id": "P01_LOGIN",
+      "role": "PUBLIC",
+      "name": "Login",
+      "file": "screenshots/01_PUBLIC_P01_LOGIN.png",
+      "headings": [],
+      "buttons": [
+        "Tampilkan password",
+        "Masuk",
+        "Daftar sebagai anggota"
+      ],
+      "fields": [
+        "Email",
+        "Password"
+      ],
+      "tabs": [],
+      "texts": [
+        "BookRent",
+        "Selamat datang",
+        "Masuk untuk meminjam dan mengelola buku perpustakaan.",
+        "Login",
+        "Belum punya akun?"
+      ]
+    },
+    {
+      "page_id": "P02_REGISTER",
+      "role": "PUBLIC",
+      "name": "Registrasi anggota",
+      "file": "screenshots/02_PUBLIC_P02_REGISTER.png",
+      "headings": [],
+      "buttons": [
+        "Kembali",
+        "Tampilkan password",
+        "Daftar",
+        "Sudah punya akun? Masuk"
+      ],
+      "fields": [
+        "Nama lengkap",
+        "Email",
+        "No. HP (opsional)",
+        "Alamat (opsional)",
+        "Password",
+        "Konfirmasi password"
+      ],
+      "tabs": [],
+      "texts": [
+        "BookRent",
+        "Daftar anggota",
+        "Buat akun untuk mulai meminjam buku.",
+        "Minimal 8 karakter"
+      ]
+    },
+    {
+      "page_id": "U01_BERANDA",
+      "role": "USER",
+      "name": "Beranda",
+      "file": "screenshots/03_USER_U01_BERANDA.png",
+      "headings": [
+        "Halo, Anggota AGT-2026-0001"
+      ],
+      "buttons": [
+        "Notifikasi 5",
+        "Lihat katalog",
+        "Laskar Pelangi Andrea Hirata",
+        "Bumi Manusia Pramoedya Ananta Toer",
+        "Negeri 5 Menara Ahmad Fuadi",
+        "Cantik Itu Luka Eka Kurniawan",
+        "Clean Code Robert C. Martin",
+        "Laravel: Up & Running Matt Stauffer",
+        "Semua",
+        "BR-20261201-0004 Menunggu Negeri 5 Menara, Atomic Habits Diajukan 1 Des 2026, 20:09 2 buku"
+      ],
+      "fields": [],
+      "tabs": [
+        "Beranda",
+        "Katalog",
+        "Pinjaman",
+        "Profil"
+      ],
+      "texts": [
+        "ANGGOTA",
+        "0 Buku dipinjam",
+        "1 Sisa kuota",
+        "Rp0 Denda",
+        "1 pengajuan menunggu persetujuan admin.",
+        "Buku Terbaru"
+      ]
+    },
+    {
+      "page_id": "U02_KATALOG",
+      "role": "USER",
+      "name": "Katalog Buku",
+      "file": "screenshots/04_USER_U02_KATALOG.png",
+      "headings": [
+        "Katalog Buku"
+      ],
+      "buttons": [
+        "Notifikasi 5",
+        "Urutkan Urutkan: Terbaru",
+        "Tambah ke daftar pinjam",
+        "Algoritma dan Pemrograman Rinaldi Munir Stok: 1 Teknologi & Pemrograman"
+      ],
+      "fields": [
+        "Cari judul, penulis, ISBN, atau kode…"
+      ],
+      "tabs": [
+        "Beranda",
+        "Katalog",
+        "Pinjaman",
+        "Profil"
+      ],
+      "texts": []
+    },
+    {
+      "page_id": "U03_DETAIL_BUKU",
+      "role": "USER",
+      "name": "Detail Buku",
+      "file": "screenshots/05_USER_U03_DETAIL_BUKU.png",
+      "headings": [
+        "Detail Buku"
+      ],
+      "buttons": [
+        "Kembali",
+        "Daftar pinjam",
+        "Pinjam"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": [
+        "Laskar Pelangi Andrea Hirata Stok: 5 Novel Tersedia 5 dari 5 eksemplar",
+        "Informasi Buku",
+        "Kode buku BK-0001 ISBN - Penerbit Bentang Pustaka Tahun terbit 2005 Jumlah halaman 529 Lokasi rak Rak A-1 Status Aktif",
+        "Deskripsi",
+        "Buku \"Laskar Pelangi\" karya Andrea Hirata."
+      ]
+    },
+    {
+      "page_id": "U06_PINJAMAN",
+      "role": "USER",
+      "name": "Peminjaman Saya",
+      "file": "screenshots/06_USER_U06_PINJAMAN.png",
+      "headings": [
+        "Peminjaman Saya"
+      ],
+      "buttons": [
+        "Riwayat",
+        "Notifikasi 5",
+        "BR-20261201-0001 Dikembalikan Laskar Pelangi Dikembalikan 1 Des 2026 1 buku",
+        "BR-20261201-0004 Menunggu Negeri 5 Menara, Atomic Habits Diajukan 1 Des 2026, 20:09 2 buku"
+      ],
+      "fields": [],
+      "tabs": [
+        "Beranda",
+        "Katalog",
+        "Pinjaman",
+        "Profil"
+      ],
+      "texts": []
+    },
+    {
+      "page_id": "U07_DETAIL_PINJAM",
+      "role": "USER",
+      "name": "Detail Peminjaman",
+      "file": "screenshots/07_USER_U07_DETAIL_PINJAM.png",
+      "headings": [
+        "Detail Peminjaman"
+      ],
+      "buttons": [
+        "Kembali"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": [
+        "BR-20261201-0001 Dikembalikan Diajukan 1 Des 2026, 20:09",
+        "Status",
+        "Diajukan 1 Des 2026, 20:09 Disetujui 1 Des 2026, 20:09 Diambil 1 Des 2026 Dikembalikan 1 Des 2026",
+        "Buku (1)",
+        "Laskar Pelangi Andrea Hirata Kondisi: baik",
+        "Rincian",
+        "Tanggal pinjam 1 Des 2026 Jatuh tempo 8 Des 2026 Tanggal kembali 1 Des 2026 Diproses oleh Admin Perpustakaan Total denda Tidak ada Catatan anggota Untuk tugas resensi."
+      ]
+    },
+    {
+      "page_id": "U08_RIWAYAT",
+      "role": "USER",
+      "name": "Riwayat Peminjaman",
+      "file": "screenshots/08_USER_U08_RIWAYAT.png",
+      "headings": [
+        "Riwayat Peminjaman"
+      ],
+      "buttons": [
+        "Kembali",
+        "BR-20261201-0001 Dikembalikan Laskar Pelangi Dikembalikan 1 Des 2026 1 buku"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": []
+    },
+    {
+      "page_id": "U09_NOTIFIKASI",
+      "role": "USER",
+      "name": "Notifikasi",
+      "file": "screenshots/09_USER_U09_NOTIFIKASI.png",
+      "headings": [
+        "Notifikasi"
+      ],
+      "buttons": [
+        "Kembali",
+        "Tandai semua",
+        "Pengajuan terkirim Pengajuan BR-20261201-0001 berhasil dikirim dan menunggu persetujuan admin. baru saja · BR-20261201-0001",
+        "Peminjaman disetujui Pengajuan BR-20261201-0001 disetujui. Silakan ambil buku di perpustakaan paling lambat 03 Des 2026 20:09. baru saja · BR-20261201-0001",
+        "Buku sudah diambil Peminjaman BR-20261201-0001 aktif. Jatuh tempo pengembalian 08 Des 2026. baru saja · BR-20261201-0001",
+        "Pengembalian selesai Pengembalian BR-20261201-0001 sudah dicatat. Terima kasih sudah mengembalikan tepat waktu. baru saja · BR-20261201-0001",
+        "Pengajuan terkirim Pengajuan BR-20261201-0004 berhasil dikirim dan menunggu persetujuan admin. baru saja · BR-20261201-0004"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": []
+    },
+    {
+      "page_id": "U10_PROFIL",
+      "role": "USER",
+      "name": "Profil",
+      "file": "screenshots/10_USER_U10_PROFIL.png",
+      "headings": [
+        "Profil"
+      ],
+      "buttons": [
+        "Ganti foto profil",
+        "Notifikasi",
+        "Riwayat Peminjaman",
+        "Ubah Profil",
+        "Ubah Password",
+        "Keluar"
+      ],
+      "fields": [],
+      "tabs": [
+        "Beranda",
+        "Katalog",
+        "Pinjaman",
+        "Profil"
+      ],
+      "texts": [
+        "Aktivitas",
+        "Akun",
+        "BookRent v1.0.0"
+      ]
+    },
+    {
+      "page_id": "U11_UBAH_PROFIL",
+      "role": "USER",
+      "name": "Ubah Profil",
+      "file": "screenshots/11_USER_U11_UBAH_PROFIL.png",
+      "headings": [
+        "Ubah Profil"
+      ],
+      "buttons": [
+        "Kembali",
+        "Simpan"
+      ],
+      "fields": [
+        "Nama lengkap",
+        "Email",
+        "No. HP",
+        "Alamat"
+      ],
+      "tabs": [],
+      "texts": []
+    },
+    {
+      "page_id": "U12_UBAH_PASSWORD",
+      "role": "USER",
+      "name": "Ubah Password",
+      "file": "screenshots/12_USER_U12_UBAH_PASSWORD.png",
+      "headings": [
+        "Ubah Password"
+      ],
+      "buttons": [
+        "Kembali",
+        "Tampilkan password",
+        "Simpan Password"
+      ],
+      "fields": [
+        "Password lama",
+        "Password baru",
+        "Konfirmasi password baru"
+      ],
+      "tabs": [],
+      "texts": [
+        "Minimal 8 karakter"
+      ]
+    },
+    {
+      "page_id": "A01_DASHBOARD",
+      "role": "ADMIN",
+      "name": "Dashboard",
+      "file": "screenshots/13_ADMIN_A01_DASHBOARD.png",
+      "headings": [
+        "Dashboard Admin"
+      ],
+      "buttons": [
+        "Notifikasi 4",
+        "Semua",
+        "BR-20261201-0004 Menunggu Anggota Demo · AGT-2026-0001 Negeri 5 Menara, Atomic Habits Diajukan 1 Des 2026, 20:09 2 buku"
+      ],
+      "fields": [],
+      "tabs": [
+        "Dashboard",
+        "Buku",
+        "Transaksi",
+        "Profil"
+      ],
+      "texts": [
+        "ADMIN",
+        "1 Menunggu persetujuan",
+        "0 Menunggu diambil",
+        "1 Sedang dipinjam",
+        "0 Terlambat",
+        "1 Dikembalikan",
+        "3 Anggota",
+        "14 Judul buku 32/34 Stok tersedia 6 Kategori Rp0 Denda belum lunas",
+        "Buku Terpopuler",
+        "1 Laskar Pelangi Andrea Hirata 1x",
+        "2 Bumi Manusia Pramoedya Ananta Toer 1x",
+        "3 Negeri 5 Menara Ahmad Fuadi 1x",
+        "4 Clean Code Robert C. Martin 1x",
+        "5 Sapiens Yuval Noah Harari 1x"
+      ]
+    },
+    {
+      "page_id": "A02_BUKU",
+      "role": "ADMIN",
+      "name": "Kelola Buku",
+      "file": "screenshots/14_ADMIN_A02_BUKU.png",
+      "headings": [
+        "Kelola Buku"
+      ],
+      "buttons": [
+        "Kelola kategori",
+        "Notifikasi 4",
+        "Urutkan Urutkan: Terbaru",
+        "Laskar Pelangi Andrea Hirata Stok: 5 Novel",
+        "Bumi Manusia Pramoedya Ananta Toer Stok: 3 Novel",
+        "Negeri 5 Menara Ahmad Fuadi Stok: 3 Novel",
+        "Cantik Itu Luka Eka Kurniawan Stok: 2 Novel",
+        "Clean Code Robert C. Martin Stok: 2 Teknologi & Pemrograman",
+        "Laravel: Up & Running Matt Stauffer Stok: 2 Teknologi & Pemrograman",
+        "Flutter in Action Eric Windmill Stok: 2 Teknologi & Pemrograman",
+        "Algoritma dan Pemrograman Rinaldi Munir Stok: 1 Teknologi & Pemrograman",
+        "Tambah Buku"
+      ],
+      "fields": [
+        "Cari judul, penulis, ISBN, atau kode…"
+      ],
+      "tabs": [
+        "Dashboard",
+        "Buku",
+        "Transaksi",
+        "Profil"
+      ],
+      "texts": []
+    },
+    {
+      "page_id": "A03_DETAIL_BUKU",
+      "role": "ADMIN",
+      "name": "Detail Buku",
+      "file": "screenshots/15_ADMIN_A03_DETAIL_BUKU.png",
+      "headings": [
+        "Detail Buku"
+      ],
+      "buttons": [
+        "Kembali",
+        "Edit buku",
+        "Unggah sampul",
+        "Hapus buku"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": [
+        "Laskar Pelangi Andrea Hirata Stok: 5 Novel Tersedia 5 dari 5 eksemplar",
+        "Informasi Buku",
+        "Kode buku BK-0001 ISBN - Penerbit Bentang Pustaka Tahun terbit 2005 Jumlah halaman 529 Lokasi rak Rak A-1 Status Aktif",
+        "Deskripsi",
+        "Buku \"Laskar Pelangi\" karya Andrea Hirata."
+      ]
+    },
+    {
+      "page_id": "A04_KATEGORI",
+      "role": "ADMIN",
+      "name": "Kelola Kategori",
+      "file": "screenshots/16_ADMIN_A04_KATEGORI.png",
+      "headings": [
+        "Kelola Kategori"
+      ],
+      "buttons": [
+        "Kembali",
+        "Ubah Agama",
+        "Hapus Agama",
+        "Ubah Novel",
+        "Hapus Novel",
+        "Ubah Pengembangan Diri",
+        "Hapus Pengembangan Diri",
+        "Ubah Sains",
+        "Hapus Sains",
+        "Ubah Sejarah",
+        "Hapus Sejarah",
+        "Ubah Teknologi & Pemrograman",
+        "Hapus Teknologi & Pemrograman",
+        "Tambah Kategori"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": []
+    },
+    {
+      "page_id": "A05_FORM_BUKU",
+      "role": "ADMIN",
+      "name": "Form Tambah Buku",
+      "file": "screenshots/17_ADMIN_A05_FORM_BUKU.png",
+      "headings": [
+        "Tambah Buku"
+      ],
+      "buttons": [
+        "Kembali",
+        "Pilih gambar sampul JPG/PNG/WEBP, maks. 2 MB",
+        "Kategori *",
+        "Simpan Buku"
+      ],
+      "fields": [
+        "Judul buku *",
+        "Penulis *",
+        "ISBN",
+        "Penerbit",
+        "Tahun terbit",
+        "Halaman",
+        "Stok *",
+        "Lokasi rak",
+        "Deskripsi"
+      ],
+      "tabs": [],
+      "texts": []
+    },
+    {
+      "page_id": "A06_TRANSAKSI",
+      "role": "ADMIN",
+      "name": "Transaksi Peminjaman",
+      "file": "screenshots/18_ADMIN_A06_TRANSAKSI.png",
+      "headings": [
+        "Transaksi Peminjaman"
+      ],
+      "buttons": [
+        "Riwayat",
+        "Notifikasi 4",
+        "BR-20261201-0004 Menunggu Anggota Demo · AGT-2026-0001 Negeri 5 Menara, Atomic Habits Diajukan 1 Des 2026, 20:09 2 buku"
+      ],
+      "fields": [
+        "Cari kode transaksi / nama / no. anggota…"
+      ],
+      "tabs": [
+        "Dashboard",
+        "Buku",
+        "Transaksi",
+        "Profil"
+      ],
+      "texts": []
+    },
+    {
+      "page_id": "A07_DETAIL_PINJAM",
+      "role": "ADMIN",
+      "name": "Detail Peminjaman",
+      "file": "screenshots/19_ADMIN_A07_DETAIL_PINJAM.png",
+      "headings": [
+        "Detail Peminjaman"
+      ],
+      "buttons": [
+        "Kembali",
+        "Tolak",
+        "Setujui"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": [
+        "BR-20261201-0004 Menunggu Diajukan 1 Des 2026, 20:09",
+        "Anggota",
+        "AD Anggota Demo AGT-2026-0001 · anggota@bookrent.test",
+        "Status",
+        "Diajukan 1 Des 2026, 20:09 Disetujui Diambil Dikembalikan",
+        "Buku (2)",
+        "Negeri 5 Menara Ahmad Fuadi",
+        "Atomic Habits James Clear",
+        "Rincian",
+        "Tanggal pinjam - Jatuh tempo - Tanggal kembali - Total denda Tidak ada Catatan anggota Mohon diproses."
+      ]
+    },
+    {
+      "page_id": "A08_RIWAYAT",
+      "role": "ADMIN",
+      "name": "Riwayat Peminjaman",
+      "file": "screenshots/20_ADMIN_A08_RIWAYAT.png",
+      "headings": [
+        "Riwayat Peminjaman"
+      ],
+      "buttons": [
+        "Kembali",
+        "BR-20261201-0003 Ditolak Budi Santoso · AGT-2026-0003 Sapiens Diajukan 1 Des 2026 1 buku",
+        "BR-20261201-0001 Dikembalikan Anggota Demo · AGT-2026-0001 Laskar Pelangi Dikembalikan 1 Des 2026 1 buku"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": []
+    },
+    {
+      "page_id": "A09_NOTIFIKASI",
+      "role": "ADMIN",
+      "name": "Notifikasi",
+      "file": "screenshots/21_ADMIN_A09_NOTIFIKASI.png",
+      "headings": [
+        "Notifikasi"
+      ],
+      "buttons": [
+        "Kembali",
+        "Tandai semua",
+        "Pengajuan peminjaman baru Anggota Demo mengajukan peminjaman 1 buku (BR-20261201-0001). 1 menit lalu · BR-20261201-0001",
+        "Pengajuan peminjaman baru Siti Rahmawati mengajukan peminjaman 2 buku (BR-20261201-0002). 1 menit lalu · BR-20261201-0002",
+        "Pengajuan peminjaman baru Budi Santoso mengajukan peminjaman 1 buku (BR-20261201-0003). 1 menit lalu · BR-20261201-0003",
+        "Pengajuan peminjaman baru Anggota Demo mengajukan peminjaman 2 buku (BR-20261201-0004). 1 menit lalu · BR-20261201-0004"
+      ],
+      "fields": [],
+      "tabs": [],
+      "texts": []
+    },
+    {
+      "page_id": "A10_PROFIL",
+      "role": "ADMIN",
+      "name": "Profil",
+      "file": "screenshots/22_ADMIN_A10_PROFIL.png",
+      "headings": [
+        "Profil"
+      ],
+      "buttons": [
+        "Ganti foto profil",
+        "Kelola Kategori",
+        "Data Anggota",
+        "Notifikasi",
+        "Riwayat Peminjaman",
+        "Ubah Profil",
+        "Ubah Password",
+        "Keluar"
+      ],
+      "fields": [],
+      "tabs": [
+        "Dashboard",
+        "Buku",
+        "Transaksi",
+        "Profil"
+      ],
+      "texts": [
+        "Kelola Data",
+        "Aktivitas",
+        "Akun",
+        "BookRent v1.0.0"
+      ]
+    },
+    {
+      "page_id": "A11_UBAH_PROFIL",
+      "role": "ADMIN",
+      "name": "Ubah Profil",
+      "file": "screenshots/23_ADMIN_A11_UBAH_PROFIL.png",
+      "headings": [
+        "Ubah Profil"
+      ],
+      "buttons": [
+        "Kembali",
+        "Simpan"
+      ],
+      "fields": [
+        "Nama lengkap",
+        "Email",
+        "No. HP",
+        "Alamat"
+      ],
+      "tabs": [],
+      "texts": []
+    },
+    {
+      "page_id": "A12_UBAH_PASSWORD",
+      "role": "ADMIN",
+      "name": "Ubah Password",
+      "file": "screenshots/24_ADMIN_A12_UBAH_PASSWORD.png",
+      "headings": [
+        "Ubah Password"
+      ],
+      "buttons": [
+        "Kembali",
+        "Tampilkan password",
+        "Simpan Password"
+      ],
+      "fields": [
+        "Password lama",
+        "Password baru",
+        "Konfirmasi password baru"
+      ],
+      "tabs": [],
+      "texts": [
+        "Minimal 8 karakter"
+      ]
+    },
+    {
+      "page_id": "A13_ANGGOTA",
+      "role": "ADMIN",
+      "name": "Data Anggota",
+      "file": "screenshots/25_ADMIN_A13_ANGGOTA.png",
+      "headings": [
+        "Data Anggota"
+      ],
+      "buttons": [
+        "Kembali",
+        "AD Anggota Demo AGT-2026-0001 · anggota@bookrent.test Aktif",
+        "BS Budi Santoso AGT-2026-0003 · budi@bookrent.test Aktif",
+        "SR Siti Rahmawati AGT-2026-0002 · siti@bookrent.test Aktif"
+      ],
+      "fields": [
+        "Cari nama, email, atau no. anggota…"
+      ],
+      "tabs": [],
+      "texts": []
+    }
+  ]
+}
