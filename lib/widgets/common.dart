@@ -85,6 +85,7 @@ Future<String?> inputDialog(
       title: Text(title),
       content: Form(
         key: formKey,
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         child: TextFormField(
           controller: ctrl,
           autofocus: true,
@@ -199,16 +200,20 @@ class BookCover extends StatelessWidget {
           colors: [book.coverColor, Color.lerp(book.coverColor, Colors.black, 0.35)!],
         ),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(Icons.auto_stories, color: Colors.white70, size: width > 90 ? 26 : 16),
-        const Spacer(),
-        Text(
-          book.title,
-          maxLines: width > 90 ? 4 : 3,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: width > 90 ? 15 : 9, height: 1.15),
-        ),
-      ]),
+      // Sampul kecil (< 56 dp) terlalu sempit untuk judul sehingga kata terpotong;
+      // cukup tampilkan ikon karena judul sudah tertulis di sebelah sampul.
+      child: width < 56
+          ? const Center(child: Icon(Icons.auto_stories, color: Colors.white70, size: 20))
+          : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(Icons.auto_stories, color: Colors.white70, size: width > 90 ? 26 : 16),
+              const Spacer(),
+              Text(
+                book.title,
+                maxLines: width > 90 ? 4 : 3,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: width > 90 ? 15 : 9, height: 1.15),
+              ),
+            ]),
     );
     if (book.coverUrl == null) return placeholder;
     return ClipRRect(

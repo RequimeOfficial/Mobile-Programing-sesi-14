@@ -58,6 +58,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       subtitle: 'Masuk untuk meminjam dan mengelola buku perpustakaan.',
       child: Form(
         key: _form,
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const Text('Login', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
           const SizedBox(height: 16),

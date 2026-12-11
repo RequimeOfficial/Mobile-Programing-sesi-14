@@ -55,57 +55,65 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Strip navy tetap di belakang status bar Android agar konten yang digulir
+    // tidak bertumpuk dengan jam dan ikon status bar.
+    final topInset = MediaQuery.paddingOf(context).top;
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SingleChildScrollView(
-        child: Column(children: [
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.fromLTRB(24, MediaQuery.paddingOf(context).top + 18, 24, 64),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(colors: [AppColors.navy, AppColors.navyDark], begin: Alignment.topLeft, end: Alignment.bottomRight),
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
-            ),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (showBack)
-                IconButton(
-                  tooltip: 'Kembali',
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.arrow_back, color: Colors.white),
-                  padding: EdgeInsets.zero,
-                  alignment: Alignment.centerLeft,
-                )
-              else
-                const SizedBox(height: 8),
-              const Row(children: [
-                AppLogo(size: 44),
-                SizedBox(width: 12),
-                Text('BookRent', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
-              ]),
-              const SizedBox(height: 22),
-              Text(title, style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
-              const SizedBox(height: 4),
-              Text(subtitle, style: const TextStyle(color: Colors.white70)),
-            ]),
-          ),
-          Transform.translate(
-            offset: const Offset(0, -40),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 480),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
-                  child: Card(
-                    elevation: 2,
-                    shadowColor: Colors.black26,
-                    child: Padding(padding: const EdgeInsets.all(20), child: child),
+      body: Column(children: [
+        Container(height: topInset, color: AppColors.navy),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(24, 18, 24, 64),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(colors: [AppColors.navy, AppColors.navyDark], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                  borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (showBack)
+                    IconButton(
+                      tooltip: 'Kembali',
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
+                      padding: EdgeInsets.zero,
+                      alignment: Alignment.centerLeft,
+                    )
+                  else
+                    const SizedBox(height: 8),
+                  const Row(children: [
+                    AppLogo(size: 44),
+                    SizedBox(width: 12),
+                    Text('BookRent', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
+                  ]),
+                  const SizedBox(height: 22),
+                  Text(title, style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 4),
+                  Text(subtitle, style: const TextStyle(color: Colors.white70)),
+                ]),
+              ),
+              Transform.translate(
+                offset: const Offset(0, -40),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      child: Card(
+                        elevation: 2,
+                        shadowColor: Colors.black26,
+                        child: Padding(padding: const EdgeInsets.all(20), child: child),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
+            ]),
           ),
-        ]),
-      ),
+        ),
+      ]),
     );
   }
 }

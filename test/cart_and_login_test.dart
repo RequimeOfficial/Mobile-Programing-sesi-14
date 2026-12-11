@@ -1,6 +1,7 @@
 import 'package:bookrent_app/data/providers.dart';
 import 'package:bookrent_app/models/models.dart';
 import 'package:bookrent_app/pages/auth/login_page.dart';
+import 'package:bookrent_app/widgets/common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,5 +69,31 @@ void main() {
     container.read(sessionExpiredProvider.notifier).set(true);
     await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const MaterialApp(home: LoginPage())));
     expect(find.text('Sesi berakhir. Silakan login kembali.'), findsOneWidget);
+  });
+
+  testWidgets('Pesan error hilang setelah isian diperbaiki', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: MaterialApp(home: LoginPage())));
+    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.pump();
+    expect(find.text('Email wajib diisi.'), findsOneWidget);
+
+    await tester.enterText(find.byType(EditableText).first, 'anggota@bookrent.test');
+    await tester.pump();
+    expect(find.text('Email wajib diisi.'), findsNothing);
+    // isian password masih kosong sehingga pesannya tetap tampil
+    expect(find.text('Password wajib diisi.'), findsOneWidget);
+  });
+
+  testWidgets('Sampul kecil tidak memotong judul buku', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Row(children: [
+          BookCover(book: _book(1), width: 44, height: 60),
+          BookCover(book: _book(2)),
+        ]),
+      ),
+    ));
+    expect(find.text('Buku 1'), findsNothing);
+    expect(find.text('Buku 2'), findsOneWidget);
   });
 }

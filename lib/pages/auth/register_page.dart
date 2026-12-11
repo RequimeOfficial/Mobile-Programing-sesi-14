@@ -69,6 +69,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       subtitle: 'Buat akun untuk mulai meminjam buku.',
       child: Form(
         key: _form,
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           TextFormField(
             controller: _name,

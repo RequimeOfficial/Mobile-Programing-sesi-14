@@ -59,6 +59,7 @@ class _PasswordPageState extends ConsumerState<PasswordPage> {
       appBar: AppBar(title: const Text('Ubah Password')),
       body: Form(
         key: _form,
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         child: ListView(padding: const EdgeInsets.all(16), children: [
           TextFormField(
             controller: _current,

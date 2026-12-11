@@ -126,6 +126,7 @@ class _BookFormPageState extends ConsumerState<BookFormPage> {
       ),
       body: Form(
         key: _form,
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         child: ListView(padding: const EdgeInsets.all(16), children: [
           Center(
             child: InkWell(

@@ -62,6 +62,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
       appBar: AppBar(title: const Text('Ubah Profil')),
       body: Form(
         key: _form,
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         child: ListView(padding: const EdgeInsets.all(16), children: [
           TextFormField(
             controller: _name,

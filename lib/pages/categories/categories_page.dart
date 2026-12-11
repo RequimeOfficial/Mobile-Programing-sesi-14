@@ -144,6 +144,7 @@ class _CategoryDialogState extends ConsumerState<_CategoryDialog> {
       title: Text(widget.category == null ? 'Tambah Kategori' : 'Ubah Kategori'),
       content: Form(
         key: _form,
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             TextFormField(
